@@ -84,6 +84,23 @@
     .card h3 { margin: 10px 0 6px; font-size: 1.05rem; }
     .card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
     .links { margin-top: 14px; font-size: 0.88rem; }
+    .card.featured { border-color: rgba(56, 189, 248, 0.45); }
+    .install { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .os-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+    .os-tab, .copy-btn {
+      font: 0.74rem ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: transparent; color: var(--muted); cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .os-tab.active, .os-tab:hover, .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    pre#install-cmd {
+      margin: 0 0 8px; padding: 10px 12px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--border);
+      font: 0.74rem ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent-soft); overflow-x: auto; white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
@@ -124,13 +141,22 @@
           <p>Responsive personal site and project hub, deployed with GitHub Pages. Runs in any browser on macOS and Windows.</p>
           <div class="links"><a href="https://github.com/arjuna02-cypher/arjuna02-cypher.github.io">View code →</a></div>
         </div>
-        <div class="card">
-          <div class="tag">PYTHON · SQLITE · CROSS-PLATFORM</div>
+        <div class="card featured">
+          <div class="tag">★ FEATURED · PYTHON · SQLITE · CROSS-PLATFORM</div>
           <h3>Flashcard Study App</h3>
-          <p>Spaced-repetition study tool with SQLite persistence, 8 unit tests, and an interactive browser demo. Works on macOS, Windows &amp; Linux.</p>
+          <p>Desktop app + CLI with spaced repetition, local SQLite storage, 17 tests, macOS/Windows/Linux CI, and localhost-only security. Zero dependencies.</p>
           <div class="links">
             <a href="https://arjuna02-cypher.github.io/flashcard-study-app/">Live demo →</a> ·
-            <a href="https://github.com/arjuna02-cypher/flashcard-study-app">View code →</a>
+            <a href="https://github.com/arjuna02-cypher/flashcard-study-app">View code →</a> ·
+            <a href="https://github.com/arjuna02-cypher/flashcard-study-app/blob/main/docs/StarrK-Flashcard-Guide.pdf">PDF guide →</a>
+          </div>
+          <div class="install">
+            <div class="os-tabs">
+              <button type="button" class="os-tab active" data-os="mac">macOS / Linux</button>
+              <button type="button" class="os-tab" data-os="win">Windows</button>
+            </div>
+            <pre id="install-cmd">git clone https://github.com/arjuna02-cypher/flashcard-study-app.git &amp;&amp; cd flashcard-study-app &amp;&amp; ./run.sh</pre>
+            <button type="button" id="copy-cmd" class="copy-btn">Copy command</button>
           </div>
         </div>
         <div class="card">
@@ -157,5 +183,30 @@
 
     <footer>StarrK · Portable software · 2026</footer>
   </main>
+
+  <script>
+    const commands = {
+      mac: "git clone https://github.com/arjuna02-cypher/flashcard-study-app.git && cd flashcard-study-app && ./run.sh",
+      win: "git clone https://github.com/arjuna02-cypher/flashcard-study-app.git && cd flashcard-study-app && run.bat"
+    };
+    let activeOS = "mac";
+    const cmdEl = document.getElementById("install-cmd");
+    document.querySelectorAll(".os-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeOS = tab.dataset.os;
+        document.querySelectorAll(".os-tab").forEach(t => t.classList.toggle("active", t === tab));
+        cmdEl.textContent = commands[activeOS];
+        document.getElementById("copy-cmd").textContent = "Copy command";
+      });
+    });
+    document.getElementById("copy-cmd").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(commands[activeOS]);
+        document.getElementById("copy-cmd").textContent = "Copied ✓";
+      } catch {
+        document.getElementById("copy-cmd").textContent = "Select & copy above";
+      }
+    });
+  </script>
 </body>
 </html>
