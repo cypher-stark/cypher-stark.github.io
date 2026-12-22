@@ -3,17 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stark Industries | Mallikarjuna Verma</title>
+  <title>StarrK — Cross-platform Software Engineering</title>
   <style>
     :root {
-      --bg: #060c16;
-      --panel: #0c1829;
-      --border: #1e3a5f;
-      --gold: #f59e0b;
-      --gold-light: #fde68a;
-      --cyan: #38bdf8;
-      --cyan-soft: #7dd3fc;
-      --text: #e2e8f0;
+      --bg: #0b1220;
+      --panel: #111d33;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent-soft: #7dd3fc;
+      --text: #f1f5f9;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; }
@@ -25,263 +23,139 @@
       line-height: 1.65;
       margin: 0;
       min-height: 100vh;
-      overflow-x: hidden;
     }
-    /* Stark HUD grid + ambient glow */
+    /* Subtle animated top accent line */
+    .top-line {
+      position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 10;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      background-size: 50% 100%;
+      animation: sweep 6s linear infinite;
+    }
+    @keyframes sweep { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+
     body::before {
       content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-      background-size: 32px 32px;
-      pointer-events: none;
-      z-index: -2;
-    }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at 50% 12%, rgba(56, 189, 248, 0.13), transparent 55%);
-      pointer-events: none;
-      z-index: -1;
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.09), transparent 55%);
     }
     main { max-width: 860px; margin: 0 auto; padding: 0 20px 70px; }
 
-    /* Animated HUD scanline */
-    .scanline {
-      position: fixed;
-      left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(56,189,248,0.45), transparent);
-      animation: scan 8s linear infinite;
-      pointer-events: none;
-      z-index: 5;
-    }
-    @keyframes scan { 0% { top: -2px; } 100% { top: 100vh; } }
+    header { padding: 76px 0 24px; animation: fade-in 0.7s ease both; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-    header { padding: 64px 0 20px; text-align: center; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      font: 0.78rem ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.14em; color: var(--cyan-soft);
-      border: 1px solid var(--border); border-radius: 999px;
-      padding: 6px 14px; background: rgba(12, 24, 41, 0.8);
+    .monogram {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 10px;
+      border: 1.5px solid var(--accent); color: var(--text);
+      font-weight: 700; font-size: 1.25rem; margin-bottom: 18px;
     }
-    .dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #34d399;
-      box-shadow: 0 0 10px #34d399;
-      animation: blink 2s ease-in-out infinite;
-    }
-    @keyframes blink { 50% { opacity: 0.3; } }
+    h1 { font-size: clamp(2.4rem, 6vw, 3.4rem); margin: 0 0 8px; letter-spacing: -0.03em; font-weight: 750; }
+    .intro { font-size: 1.1rem; color: var(--accent-soft); margin: 0 0 10px; }
+    .detail { color: var(--muted); margin: 0; max-width: 620px; }
 
-    /* Animated Arc Reactor */
-    .reactor { width: 132px; height: 132px; margin: 26px auto 10px; display: block; filter: drop-shadow(0 0 16px rgba(56,189,248,0.55)); }
-    .ring-outer { animation: spin 22s linear infinite; transform-origin: 70px 70px; }
-    .ring-inner { animation: spin-rev 14s linear infinite; transform-origin: 70px 70px; }
-    .core { animation: pulse 2.4s ease-in-out infinite; transform-origin: 70px 70px; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes spin-rev { to { transform: rotate(-360deg); } }
-    @keyframes pulse { 50% { opacity: 0.72; transform: scale(0.92); } }
-
-    h1 {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: clamp(1.9rem, 5vw, 2.9rem);
-      letter-spacing: 0.08em; margin: 8px 0 4px;
-      background: linear-gradient(90deg, #f59e0b, #fde68a, #f59e0b);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .subtitle {
-      font: 0.95rem ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--cyan-soft); letter-spacing: 0.04em; margin: 0;
-      min-height: 1.6em;
-    }
-    .caret {
-      display: inline-block; width: 9px; height: 1em; background: var(--cyan);
-      vertical-align: -0.15em; margin-left: 3px;
-      animation: blink 1s steps(1) infinite;
-    }
-    .status-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+    .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
     .chip {
-      font: 0.72rem ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.08em; color: var(--muted);
-      border: 1px solid var(--border); border-radius: 6px;
-      padding: 4px 10px; background: rgba(12, 24, 41, 0.7);
+      font: 0.76rem ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.04em; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 13px; background: var(--panel);
     }
-    .chip strong { color: var(--gold-light); font-weight: 600; }
-
-    .quote-box {
-      margin: 34px auto 0; max-width: 620px;
-      background: rgba(12, 24, 41, 0.85);
-      border: 1px solid var(--border); border-left: 3px solid var(--gold);
-      border-radius: 10px; padding: 16px 20px; text-align: left;
-      transition: opacity 0.4s ease;
-    }
-    .quote-label {
-      font: 0.72rem ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--cyan); letter-spacing: 0.1em; margin-bottom: 6px;
-    }
-    #quote { margin: 0; font-style: italic; color: var(--text); }
-    #quote span { color: var(--gold-light); font-style: normal; }
+    .chip strong { color: var(--accent-soft); font-weight: 600; }
 
     h2 {
-      font: 1.2rem ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.1em; color: var(--gold);
+      font-size: 1.15rem; letter-spacing: 0.02em; color: var(--text);
       margin: 52px 0 18px; display: flex; align-items: center; gap: 12px;
     }
     h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .card {
-      position: relative; background: var(--panel);
-      border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 22px; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--cyan);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.18);
+      transform: translateY(-3px); border-color: var(--accent);
+      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.12);
     }
-    .card .tag {
-      font: 0.68rem ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--cyan); letter-spacing: 0.1em;
+    .tag {
+      font: 0.72rem ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent); letter-spacing: 0.05em;
     }
-    .card h3 { margin: 8px 0 6px; font-size: 1.05rem; color: var(--text); }
-    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
-    .links { margin-top: 14px; font-size: 0.85rem; }
-    a { color: var(--cyan); text-decoration: none; }
-    a:hover { color: var(--gold-light); text-decoration: underline; }
+    .card h3 { margin: 10px 0 6px; font-size: 1.05rem; }
+    .card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .links { margin-top: 14px; font-size: 0.88rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     .skills { display: flex; flex-wrap: wrap; gap: 10px; }
     .skill {
-      font: 0.82rem ui-monospace, SFMono-Regular, Menlo, monospace;
-      padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px;
-      background: var(--panel); color: var(--cyan-soft);
+      font-size: 0.85rem; padding: 6px 13px; border: 1px solid var(--border);
+      border-radius: 8px; background: var(--panel); color: var(--text);
     }
     footer {
       margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
-      text-align: center; font: 0.8rem ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--muted);
+      color: var(--muted); font-size: 0.85rem;
     }
   </style>
 </head>
 <body>
-  <div class="scanline"></div>
+  <div class="top-line"></div>
   <main>
+    <!-- TODO: Update your name / intro here -->
     <header>
-      <!-- TODO: Change your name / intro here -->
-      <span class="badge"><span class="dot"></span> SYSTEM // ONLINE</span>
+      <div class="monogram">S</div>
+      <h1>StarrK</h1>
+      <p class="intro">Cross-platform software engineering · macOS &amp; Windows</p>
+      <p class="detail">I'm Mallikarjuna Verma, a student building portable, practical software with Python and the web — tools that run cleanly across operating systems.</p>
 
-      <svg class="reactor" viewBox="0 0 140 140" aria-label="Animated arc reactor">
-        <defs>
-          <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="35%" stop-color="#bae6fd"/>
-            <stop offset="75%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#0284c7" stop-opacity="0.2"/>
-          </radialGradient>
-        </defs>
-        <circle class="ring-outer" cx="70" cy="70" r="60" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="32 9 7 9" opacity="0.9"/>
-        <circle class="ring-inner" cx="70" cy="70" r="48" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="14 7" opacity="0.9"/>
-        <g stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round">
-          <line x1="70" y1="18" x2="70" y2="30"/><line x1="70" y1="110" x2="70" y2="122"/>
-          <line x1="18" y1="70" x2="30" y2="70"/><line x1="110" y1="70" x2="122" y2="70"/>
-        </g>
-        <circle class="core" cx="70" cy="70" r="26" fill="url(#coreGrad)"/>
-        <circle cx="70" cy="70" r="17" fill="none" stroke="#e0f2fe" stroke-width="1.2" opacity="0.8"/>
-      </svg>
-
-      <h1>STARK INDUSTRIES</h1>
-      <p class="subtitle"><span id="typed"></span><span class="caret"></span></p>
-
-      <div class="status-row">
-        <span class="chip">ARC REACTOR: <strong>100%</strong></span>
-        <span class="chip">ENGINEER: <strong>ARJUNA</strong></span>
-        <span class="chip">STATUS: <strong>BUILDING IN PUBLIC</strong></span>
-      </div>
-
-      <div class="quote-box">
-        <div class="quote-label">&gt; JARVIS: QUOTE OF THE MOMENT</div>
-        <p id="quote"></p>
+      <div class="chips">
+        <span class="chip"><strong>Python</strong> · stdlib</span>
+        <span class="chip"><strong>Platforms</strong> · macOS + Windows</span>
+        <span class="chip"><strong>Focus</strong> · Open source</span>
       </div>
     </header>
 
     <section>
-      <h2>// PROJECTS</h2>
-      <!-- TODO: Replace the placeholder card with your next project -->
+      <h2>Projects</h2>
       <div class="grid">
         <div class="card">
-          <div class="tag">MARK I · HTML / CSS</div>
-          <h3>Stark Industries HQ</h3>
-          <p>This portfolio — animated HUD, arc reactor, and GitHub Pages.</p>
+          <div class="tag">WEB · HTML / CSS</div>
+          <h3>StarrK Portfolio</h3>
+          <p>Responsive personal site and project hub, deployed with GitHub Pages. Runs in any browser on macOS and Windows.</p>
           <div class="links"><a href="https://github.com/arjuna02-cypher/arjuna02-cypher.github.io">View code →</a></div>
         </div>
         <div class="card">
-          <div class="tag">MARK II · PYTHON / SQLITE</div>
+          <div class="tag">PYTHON · SQLITE · CROSS-PLATFORM</div>
           <h3>Flashcard Study App</h3>
-          <p>Spaced-repetition quiz with SQLite persistence, 8 unit tests, and a live browser demo.</p>
+          <p>Spaced-repetition study tool with SQLite persistence, 8 unit tests, and an interactive browser demo. Works on macOS, Windows &amp; Linux.</p>
           <div class="links">
             <a href="https://arjuna02-cypher.github.io/flashcard-study-app/">Live demo →</a> ·
             <a href="https://github.com/arjuna02-cypher/flashcard-study-app">View code →</a>
           </div>
         </div>
         <div class="card">
-          <div class="tag">MARK III · IN DEVELOPMENT</div>
-          <h3>Next Project</h3>
-          <p>Something new is being assembled in the workshop. Stay tuned.</p>
+          <div class="tag">IN PROGRESS</div>
+          <h3>Multi-device AI Assistant</h3>
+          <p>A local, cross-platform assistant for macOS and Windows with LAN device control and voice input. Coming soon.</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>// ARC REACTOR CORE</h2>
-      <!-- TODO: Update with your real skills -->
+      <h2>Technical Stack</h2>
       <div class="skills">
         <span class="skill">Python</span><span class="skill">HTML</span><span class="skill">CSS</span>
-        <span class="skill">JavaScript</span><span class="skill">Git &amp; GitHub</span>
-        <span class="skill">SQLite</span><span class="skill">GitHub Actions</span>
+        <span class="skill">JavaScript</span><span class="skill">SQLite</span><span class="skill">Git &amp; GitHub</span>
+        <span class="skill">GitHub Actions</span><span class="skill">macOS</span><span class="skill">Windows</span>
       </div>
     </section>
 
     <section>
-      <h2>// COMMS</h2>
-      <p>Find my code on <a href="https://github.com/arjuna02-cypher">GitHub</a>, or check the <a href="https://github.com/arjuna02-cypher?tab=overview">Stark Industries profile →</a></p>
+      <h2>Contact</h2>
+      <p>GitHub: <a href="https://github.com/arjuna02-cypher">@arjuna02-cypher</a> · Profile: <a href="https://github.com/arjuna02-cypher?tab=overview">StarrK</a></p>
     </section>
 
-    <footer>POWERED BY PYTHON, HTML &amp; AN ARC REACTOR · ⚡ 2026</footer>
+    <footer>StarrK · Portable software · 2026</footer>
   </main>
-
-  <script>
-    // Typing effect for the subtitle
-    const line = "Mallikarjuna \"Stark\" Verma · Engineering Mark I → Mark N";
-    let pos = 0;
-    function typeLine() {
-      document.getElementById("typed").textContent = line.slice(0, pos++);
-      if (pos <= line.length) setTimeout(typeLine, 55);
-    }
-    typeLine();
-
-    // Rotating Tony Stark quotes
-    const quotes = [
-      ["I am Iron Man.", "", 1],
-      ["Sometimes you gotta run before you can walk.", "", 2],
-      ["Genius, billionaire, playboy, philanthropist.", "", 3],
-      ["The truth is... I'm a lost cause. But that's not a bad thing.", "", 4],
-      ["If you can't do something simple, you shouldn't be doing anything complex.", "", 5]
-    ];
-    const quoteEl = document.getElementById("quote");
-    let qi = 0;
-    function showQuote() {
-      quoteEl.style.opacity = "0";
-      setTimeout(() => {
-        const [q, , n] = quotes[qi];
-        quoteEl.innerHTML = `"${q}" <span>— Tony Stark · Mark ${n}</span>`;
-        quoteEl.style.opacity = "1";
-        qi = (qi + 1) % quotes.length;
-      }, 350);
-    }
-    showQuote();
-    setInterval(showQuote, 5000);
-  </script>
 </body>
 </html>
