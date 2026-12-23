@@ -1,8 +1,8 @@
-# arjuna02-cypher.github.io
+# cypher-stark.github.io
 
 My student portfolio site, built with plain HTML + CSS and hosted for free with GitHub Pages.
 
-**Live site:** https://arjuna02-cypher.github.io
+**Live site:** https://cypher-stark.github.io
 
 ## How to edit it
 
@@ -11,7 +11,7 @@ My student portfolio site, built with plain HTML + CSS and hosted for free with 
 3. Save the file, then push the change:
 
 ```bash
-cd ~/arjuna02-cypher.github.io
+cd ~/cypher-stark.github.io
 git add .
 git commit -m "Update portfolio"
 git push
